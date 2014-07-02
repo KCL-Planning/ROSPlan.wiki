@@ -2,7 +2,11 @@
 
 ## About
 
-The ROSPlan framework provides a generic method for task planning in a ROS system. The ROSPlan framework performs three major tasks:
+The ROSPlan framework provides a generic method for task planning in a ROS system.
+
+![Overview of the ROSPlan framework in a system](https://raw.githubusercontent.com/KCL-Planning/ROSPlan/master/readme/overview.png)
+
+The ROSPlan framework performs three major tasks:
 
 ### representing the environment
 
@@ -27,5 +31,3 @@ When the current plan is no longer valid, due to a change in the environment, fa
 Immediate feedback from the executor about action faliure, success, and additional information is taken into account when making this decision. This is the referred to as the short feedback loop.
 
 Sensor data can be continually parsed and passed to ROSPlan. This is used to determine whether the plan will fail sometime in the future, whether further optimisations can be made, or if new goals can be achieved and new actions inserted into the plan.
-
-![Overview of the ROSPlan framework in a system](https://raw.githubusercontent.com/KCL-Planning/ROSPlan/master/readme/overview.png)
