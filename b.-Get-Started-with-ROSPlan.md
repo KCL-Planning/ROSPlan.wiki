@@ -3,11 +3,12 @@
 The turtlebot demo is a simple exploration mission. The turtlebot will visit randomly generated waypoints around a map. 
 The domain for this demo is in the `rosplan_planning_system` package, as `common/domain.pddl`.
  
-To run the demo first follow the installation instructions and quick-start guide for the turtlebot simulation:
+To run the demo first follow the installation instructions and quick-start guide for Turtlebot simulation and Gazebo:
 
-http://wiki.ros.org/turtlebot_gazebo (indigo) 
+[Turtlebot Gazebo](http://wiki.ros.org/turtlebot_gazebo) 
 
-http://wiki.ros.org/turtlebot_simulator (hydro) 
+[Turtlebot Simulator](http://wiki.ros.org/turtlebot_simulator) 
+
 
 Then source the ROSPlan workspace: 
 ```sh 
