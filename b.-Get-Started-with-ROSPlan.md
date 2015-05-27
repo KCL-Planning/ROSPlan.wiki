@@ -1,7 +1,7 @@
 Running a Demo with the Turtlebot 
 ================================
 The turtlebot demo is a simple exploration mission. The turtlebot will visit randomly generated waypoints around a map. 
-The domain for this demo is in the rosplan_planning_system package, as common/domain.pddl.
+The domain for this demo is in the `rosplan_planning_system` package, as `common/domain.pddl`.
  
 To run the demo first follow the installation instructions and quick-start guide for the turtlebot simulation:
 
@@ -54,5 +54,13 @@ KCL: (PS) Feedback received [0,action achieved]
 
 ![rospls](http://cdn.makeagif.com/media/5-26-2015/VCqmqw.gif)
 
-
+Planning System (PS) generates a problem file in `rosplan_planning_system/common/problem.pddl`, finds a valid plan using POPF and stores it in `rosplan_planning_system/common/plan.pddl` file. The generated plan of this example will look like this:
+```sh 
+10.001: (goto_waypoint kenny wp0 wp0)  [10.000] 
+20.002: (goto_waypoint kenny wp0 wp1)  [10.000] 
+30.003: (goto_waypoint kenny wp1 wp2)  [10.000] 
+40.004: (goto_waypoint kenny wp2 wp3)  [10.000] 
+50.005: (goto_waypoint kenny wp3 wp4)  [10.000] 
+60.006: (goto_waypoint kenny wp4 wp5)  [10.000] 
+```
 ***
