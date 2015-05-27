@@ -1,5 +1,5 @@
-Running a Demo with the Turtlebot 
-================================
+### Running a Demo with the Turtlebot 
+
 The turtlebot demo is a simple exploration mission. The turtlebot will visit randomly generated waypoints around a map. 
 The domain for this demo is in the `rosplan_planning_system` package, as `common/domain.pddl`.
  
