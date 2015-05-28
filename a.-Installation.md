@@ -25,5 +25,5 @@ git clone https://github.com/KCL-Planning/ROSPlan.git src/
 Compile everything:
 ```sh
 source /opt/ros/hydro/setup.bash
-catkin_make -j1
+catkin_make
 ```
