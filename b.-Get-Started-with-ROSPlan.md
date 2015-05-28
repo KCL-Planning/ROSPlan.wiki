@@ -47,7 +47,7 @@ KCL: (PS) Feedback received [0,action achieved]
 
 ![rospls](http://cdn.makeagif.com/media/5-26-2015/VCqmqw.gif)
 
-Planning System (PS) generates a problem file in `rosplan_planning_system/common/problem.pddl`, finds a valid plan using POPF and stores it in `rosplan_planning_system/common/plan.pddl` file. The generated plan of this example will look like this:
+Planning System (PS) generates a problem file in `rosplan_planning_system/common/problem.pddl`, finds a valid plan using POPF and stores it in `rosplan_planning_system/common/plan.pddl` file. The plan generated for this example will look something like this:
 ```sh 
 10.001: (goto_waypoint kenny wp0 wp0)  [10.000] 
 20.002: (goto_waypoint kenny wp0 wp1)  [10.000] 
