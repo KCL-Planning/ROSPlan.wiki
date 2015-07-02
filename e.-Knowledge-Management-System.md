@@ -1,10 +1,11 @@
 ## Knowledge Management System
 
 The Knowledge Management system (KMS):
+
 1. parses a PDDL 2.1 domain;
-2. collates the model as a PDDL instance and real data;
-3. provides services to access these data; and
-4. automatically sends notifications to the Planning System when the currently dispatching plan has become invalidated.
+1. collates the model as a PDDL instance and real data;
+1. provides services to access these data; and
+1. automatically sends notifications to the Planning System when the currently dispatching plan has become invalidated.
 
 for more information about MongoDB store, see documentation at [http://wiki.ros.org/mongodb_store](http://wiki.ros.org/mongodb_store).
 
