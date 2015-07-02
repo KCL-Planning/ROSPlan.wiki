@@ -12,6 +12,8 @@ Task planning is concerned with sequencing applicable actions in order to achiev
 * [Installation](a.-Installation)
 * [Getting started](b.-Get-Started-with-ROSPlan)
 * [Architecture Overview](c.-Architecture-Overview)
+* [User Interface](d.-User-Interface)
 * [Knowledge Management System](e.-Knowledge-Management-System)
 * [Planning System](f.-Planning-System)
+* [Writing a Component](g.-Writing-a-Component)
 * [Common Errors](h.-Common-Errors)
