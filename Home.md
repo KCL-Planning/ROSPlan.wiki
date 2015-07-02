@@ -7,3 +7,11 @@ New components can be designed to utilize task planning features in a ROS system
 
 Task planning is concerned with sequencing applicable actions in order to achieve achieve a goal, while minimizing resources. Domain and problem files are written in a standard temporal/numeric planning language: PDDL 2.1. ROSPlan currently uses a temporal/numeric planner, POPF, to automate planning in ROS; however, any other planner that can reason with PDDL 2.1 language can be used.
 
+##### Contents:
+
+* [Installation](a.-Installation.md)
+* [Getting started](b.-Get-Started-with-ROSPlan.md)
+* [Architecture Overview](c.-Architecture-Overview.md)
+* [Knowledge Management System](e.-Knowledge-Management-System.md)
+* [Planning System](f.-Planning-System.md)
+* [Common Errors](h.-Common-Errors.md)
