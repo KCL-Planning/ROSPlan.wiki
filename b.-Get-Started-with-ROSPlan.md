@@ -1,6 +1,8 @@
-### Running a Demo with the Turtlebot 
+## Running a Demo with the Turtlebot
 
 The turtlebot demo is a simple exploration mission. The turtlebot can visit randomly generated waypoints around a map. The domain for this demo is in the `rosplan_planning_system` package, as `common/domain.pddl`.
+
+### Setting up the turtlebot simulation
 
 To run the demo first follow the installation instructions and quick-start guide for Turtlebot simulation and Gazebo: <br />[Turtlebot Gazebo](http://wiki.ros.org/turtlebot_gazebo) <br />[Turtlebot Simulator](http://wiki.ros.org/turtlebot_simulator) 
 
@@ -9,6 +11,9 @@ Then source the ROSPlan workspace:
 source /devel/setup.bash 
 catkin_make 
 ```
+
+### Running ROSPlan
+
 By default Ubuntu has a MongoDB service running in the background from the boot. You need to stop this service before you run the simulation: 
 
 `sudo service mongodb stop `
@@ -16,9 +21,12 @@ By default Ubuntu has a MongoDB service running in the background from the boot.
 Now, you can launch Turtlebot and script: 
 ```sh 
 roslaunch rosplan_demos turtlebot.launch 
+rqt --standalone rosplan_rqt
 sh src/rosplan_demos/scripts/turtlebot_explore.bash 
 ```
-turtlebot.launch will start the turtlebot simulation, Rviz, and ROSPlan. 
+
+***
+
 If you are using Indigo, you will get the following error: 
 
 ```sh 
@@ -28,7 +36,20 @@ u'/opt/ros/indigo/share/turtlebot_gazebo/launch/turtlebot_playground.launch'
 
 This error results from file name difference in different Ubuntu versions. In this case, you need to change launch file name: `turtlebot_playground.launch` to `turtlebot_world.launch` in `/rosplan_demos/launch/turtlebot.launch` file. 
  
-turtlebot_explore.bash calls a ROSPlan component service to generate a roadmap (you can see in rviz); adds exploration goals; and then calls the planning system service. Before running .bash file, observe the location of the robot in the Gazebo environment, and manually localise the robot in Rviz. For detailed information on localisation and navigation of the turtlebot, look at the [ROS navigation tutorials](http://wiki.ros.org/navigation). 
+***
+
+### The launch files in detail
+
+* turtlebot.launch will start the turtlebot simulation, Rviz, and ROSPlan. 
+* "rqt --standalone rosplan_rqt" starts the ROSPlan user interface.
+* turtlebot_explore.bash calls a ROSPlan component service to:
+ 1. generate a roadmap (you can see in rviz);
+ 2. add exploration goals; and
+ 3. call the planning system service.
+
+Before running .bash file, observe the location of the robot in the Gazebo environment, and manually localise the robot in Rviz. For detailed information on localisation and navigation of the turtlebot, look at the [ROS navigation tutorials](http://wiki.ros.org/navigation). 
+
+### The demo output
 
 The turtlebot will move around the waypoints, exploring the environment. More components can be designed and added to this demo and the domain extended.
 
