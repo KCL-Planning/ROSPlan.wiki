@@ -92,7 +92,7 @@ The KMS can be updated by hand through the rqt interface. Below are some example
 With the PDDL predicate `(visited ?wp)`, we want to add the goal: `(visited wp0)`.
 
 Bash:
-```
+```Shell
 rosservice call /kcl_rosplan/update_knowledge_base "update_type: 1
 knowledge:
   knowledge_type: 1
@@ -137,7 +137,7 @@ C++:
 We want to add the PDDL object `kenny - robot`
 
 Bash:
-```
+```Shell
 rosservice call /kcl_rosplan/update_knowledge_base "update_type: 0
 knowledge:
   knowledge_type: 0
@@ -180,7 +180,7 @@ When removing object instances:
 We want to remove object `wp0 - waypoint`
 
 Bash:
-```
+```Shell
 rosservice call /kcl_rosplan/update_knowledge_base "update_type: 2
 knowledge:
   knowledge_type: 0
@@ -226,7 +226,7 @@ The rqt interface uses these services to display the current state. The Planning
 
 Information about the PDDL domain can be fetched with these services. Currently you can fetch a list of PDDL types, operators, predicates, and functions.
 
-service name: `/kcl_rosplan/get_domain_types`
+service name: `/kcl_rosplan/get_domain_types`<br/>
 service type: `rosplan_knowledge_msgs/srv/GetDomainTypeService.srv`
 ```
 # Fetching the Domain (1/3):
@@ -236,7 +236,7 @@ service type: `rosplan_knowledge_msgs/srv/GetDomainTypeService.srv`
 string[] types
 ```
 
-service name: `/kcl_rosplan/get_domain_operators`
+service name: `/kcl_rosplan/get_domain_operators`<br/>
 service type: `rosplan_knowledge_msgs/srv/GetDomainOperatorService.srv`
 ```
 # Fetching the Domain (2/3):
@@ -246,8 +246,8 @@ service type: `rosplan_knowledge_msgs/srv/GetDomainOperatorService.srv`
 rosplan_knowledge_msgs/DomainFormula[] operators
 ```
 
-service name: `/kcl_rosplan/get_domain_predicates`
-service name: `/kcl_rosplan/get_domain_functions`
+service name: `/kcl_rosplan/get_domain_predicates`<br/>
+service name: `/kcl_rosplan/get_domain_functions`<br/>
 service type: `rosplan_knowledge_msgs/srv/GetDomainAttributeService.srv`
 ```
 # Fetching the Domain (3/3):
@@ -269,7 +269,7 @@ diagnostic_msgs/KeyValue[] typed_parameters
 
 Information about the current state and goals can be fetched from these services.
 
-service name: `/kcl_rosplan/get_current_instances`
+service name: `/kcl_rosplan/get_current_instances`<br/>
 service type: `rosplan_knowledge_msgs/srv/GetInstanceService.srv`
 ```
 # PDDL problem generation; service(1/2):
@@ -279,8 +279,8 @@ string type_name
 string[] instances
 ```
 
-service name: `/kcl_rosplan/get_current_knowledge`
-service name: `/kcl_rosplan/get_current_goals`
+service name: `/kcl_rosplan/get_current_knowledge`<br/>
+service name: `/kcl_rosplan/get_current_goals`<br/>
 service type: `rosplan_knowledge_msgs/srv/GetAttributeService.srv`
 ```
 # PDDL problem generation; service(2/2):
