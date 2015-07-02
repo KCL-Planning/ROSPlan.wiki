@@ -14,7 +14,7 @@ for more information about MongoDB store, see documentation at [http://wiki.ros.
  * [Adding Goals](e.-Knowledge-Management-System#adding-goals)
  * [Adding Object Instances](e.-Knowledge-Management-System#adding-object-instances)
  * [Removing Object Instances](e.-Knowledge-Management-System#removing-object-instances)
-* [Knowledge Query Services](e.-Knowledge-Management-System#knowledge_query_services)
+* [Knowledge Query Services](e.-Knowledge-Management-System#knowledge-query-services)
  * [Domain](e.-Knowledge-Management-System#domain)
  * [Current State](e.-Knowledge-Management-System#current-state)
  * [Condition Query](e.-Knowledge-Management-System#condition-query)
