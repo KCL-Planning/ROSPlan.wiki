@@ -16,6 +16,7 @@ This page will provide an overview of the ROSPlan architecture.
 ### Knowledge Management System
 
 The Knowledge Management system (KMS):
+
 1. parses a PDDL 2.1 domain;
 2. collates the model as a PDDL instance and real data;
 3. provides services to access these data; and
