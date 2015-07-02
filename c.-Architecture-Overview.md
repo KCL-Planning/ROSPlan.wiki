@@ -3,10 +3,10 @@
 This page will provide an overview of the ROSPlan architecture.
 
 ##### Table of Contents
-[Knowledge Management System]
-[Planning System]
-[ROSPlan Components]
-[Package Descriptions]
+* [Knowledge Management System](/c.-Architecture-Overview#knowledge-management-system)
+* [Planning System](/c.-Architecture-Overview#planning-system)
+* [ROSPlan Components](/c.-Architecture-Overview#rosplan-components)
+* [Package Descriptions](/c.-Architecture-Overview#package-descriptions)
 
 ***
 
