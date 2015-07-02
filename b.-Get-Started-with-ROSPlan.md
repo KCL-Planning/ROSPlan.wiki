@@ -8,6 +8,7 @@ The turtlebot demo is a simple exploration mission. The turtlebot can visit rand
 * [The launch files in detail](b.-Get-Started-with-ROSPlan#the-launch-files-in-detail)
 * [The demo output](b.-Get-Started-with-ROSPlan#the-demo-output)
 
+***
 ### Setting up the turtlebot simulation
 
 To run the demo first follow the installation instructions and quick-start guide for Turtlebot simulation and Gazebo: <br />[Turtlebot Gazebo](http://wiki.ros.org/turtlebot_gazebo) <br />[Turtlebot Simulator](http://wiki.ros.org/turtlebot_simulator) 
@@ -18,6 +19,7 @@ source /devel/setup.bash
 catkin_make 
 ```
 
+***
 ### Running ROSPlan
 
 By default Ubuntu has a MongoDB service running in the background from the boot. You need to stop this service before you run the simulation: 
@@ -31,8 +33,6 @@ rqt --standalone rosplan_rqt
 sh src/rosplan_demos/scripts/turtlebot_explore.bash 
 ```
 
-***
-
 If you are using Indigo, you will get the following error: 
 
 ```sh 
@@ -43,7 +43,6 @@ u'/opt/ros/indigo/share/turtlebot_gazebo/launch/turtlebot_playground.launch'
 This error results from file name difference in different Ubuntu versions. In this case, you need to change launch file name: `turtlebot_playground.launch` to `turtlebot_world.launch` in `/rosplan_demos/launch/turtlebot.launch` file. 
  
 ***
-
 ### The launch files in detail
 
 * turtlebot.launch will start the turtlebot simulation, Rviz, and ROSPlan. 
@@ -55,6 +54,7 @@ This error results from file name difference in different Ubuntu versions. In th
 
 Before running .bash file, observe the location of the robot in the Gazebo environment, and manually localise the robot in Rviz. For detailed information on localisation and navigation of the turtlebot, look at the [ROS navigation tutorials](http://wiki.ros.org/navigation). 
 
+***
 ### The demo output
 
 The turtlebot will move around the waypoints, exploring the environment. More components can be designed and added to this demo and the domain extended.
