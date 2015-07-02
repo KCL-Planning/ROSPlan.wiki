@@ -49,7 +49,7 @@ Example launch configuration:
 
 The Knowledge Management System (KMS) stores PDDL objects, facts, functions, and goals. These are updated through a service:
 
-service name: `/kcl_rosplan/update_knowledge_base`
+service name: `/kcl_rosplan/update_knowledge_base`<br/>
 service type: `rosplan_knowledge_msgs/srv/KnowledgeUpdateService.srv`
 ```
 # Knowledge building; service(1/1):
