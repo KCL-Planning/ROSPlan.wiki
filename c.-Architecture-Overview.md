@@ -3,10 +3,10 @@
 This page will provide an overview of the ROSPlan architecture.
 
 ##### Table of Contents
-* [Knowledge Management System](/c.-Architecture-Overview#knowledge-management-system)
-* [Planning System](/c.-Architecture-Overview#planning-system)
-* [ROSPlan Components](/c.-Architecture-Overview#rosplan-components)
-* [Package Descriptions](/c.-Architecture-Overview#package-descriptions)
+* [Knowledge Management System](c.-Architecture-Overview#knowledge-management-system)
+* [Planning System](c.-Architecture-Overview#planning-system)
+* [ROSPlan Components](c.-Architecture-Overview#rosplan-components)
+* [Package Descriptions](c.-Architecture-Overview#package-descriptions)
 
 ***
 
@@ -29,7 +29,7 @@ The KMS in ROSPlan is implemented in the _rosplan\_knowledge\_base_ package.
 
 [ROS MongoDB](http://wiki.ros.org/mongodb_store) is used to store real data.
 
-More detail on the KMS can be read on the page: [e. Knowledge Management System](/#KMS)
+More detail on the KMS can be read on the page: [e. Knowledge Management System](e.-Knowledge-Management-System)
 
 ***
 ### Planning System
@@ -50,7 +50,7 @@ When replanning, the Planning System first reformulates the problem -- automatic
 
 A user will use the Planning System to initiate planning and execution. This can be done by calling the planning service, or through the rqt interface.
 
-More detail on the Planning System can be read on the page: [f. Planning System](#PS)
+More detail on the Planning System can be read on the page: [f. Planning System](f.-Planning-System)
 
 ***
 ### ROSPlan Components
@@ -63,7 +63,7 @@ Components are intended to be lightweight and reusable. ROSPlan includes default
 
 A user will use existing components simply by running the required node. A user might also write their own components to connect a PDDL domain to the robot platform.
 
-Details on writing a custom component can be read on the page: [g. Writing a Component](/#Comp)
+Details on writing a custom component can be read on the page: [g. Writing a Component](g.-Writing-a-Component)
 
 ### Package Descriptions
 
