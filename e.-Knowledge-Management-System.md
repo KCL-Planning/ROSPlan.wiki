@@ -105,11 +105,11 @@ knowledge:
 ```
 
 C++:
-```
+```c++
 #include <rosplan_knowledge_msgs/KnowledgeUpdateService.h>
 #include <rosplan_knowledge_msgs/KnowledgeItem.h>
 ```
-```
+```c++
 	// service client
 	ros::ServiceClient knowledge_update_client = nh.serviceClient<rosplan_knowledge_msgs::KnowledgeUpdateService>("/kcl_rosplan/update_knowledge_base");
 
@@ -148,11 +148,11 @@ knowledge:
 ```
 
 C++:
-```
+```c++
 #include <rosplan_knowledge_msgs/KnowledgeUpdateService.h>
 #include <rosplan_knowledge_msgs/KnowledgeItem.h>
 ```
-```
+```c++
 	// service client
 	ros::ServiceClient knowledge_update_client = nh.serviceClient<rosplan_knowledge_msgs::KnowledgeUpdateService>("/kcl_rosplan/update_knowledge_base");
 
@@ -171,7 +171,7 @@ C++:
 		ROS_ERROR("Could not add the instance");
 	}
 ```
-#### Removing Objects
+#### Removing Object Instances
 
 When removing object instances:
 * If the instance_name field is left blank, then **all** instances of the matching type are removed.
@@ -191,11 +191,11 @@ knowledge:
 ```
 
 C++:
-```
+```c++
 #include <rosplan_knowledge_msgs/KnowledgeUpdateService.h>
 #include <rosplan_knowledge_msgs/KnowledgeItem.h>
 ```
-```
+```c++
 	// service client
 	ros::ServiceClient knowledge_update_client = nh.serviceClient<rosplan_knowledge_msgs::KnowledgeUpdateService>("/kcl_rosplan/update_knowledge_base");
 
@@ -299,7 +299,7 @@ This service is under development to add:
 * disjunctive conditions
 * negative conditions
 
-service name: `/kcl_rosplan/query_knowledge_base`
+service name: `/kcl_rosplan/query_knowledge_base`<br/>
 service type: `rosplan_knowledge_msgs/srv/GetAttributeService.srv`
 ```
 # symbolic model query (1/1)
