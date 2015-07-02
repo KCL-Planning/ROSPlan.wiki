@@ -12,7 +12,7 @@ Select a catkin workspace or create a new one:
 
 ```sh
 mkdir -p ROSPlan/src
-cd ROSPlan/
+cd ROSPlan/src
 ```
 
 Get the code:
