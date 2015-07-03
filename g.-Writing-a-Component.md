@@ -21,6 +21,8 @@ Components are used to:
 1. connect PDDL actions dispatched by the Planning System to ROS action servers and other types of low level control (_action component_); and
 1. process sensor input and add or remove knowledge from the Knowledge Management System (_sensor component_).
 
+A single component can handle multiple PDDL actions and process sensor output, although this might impact the reuse of the code.
+
 ***
 ### Writing an action component
 
