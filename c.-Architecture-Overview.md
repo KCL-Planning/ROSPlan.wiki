@@ -22,9 +22,7 @@ The Knowledge Management system (KMS):
 3. provides services to access these data; and
 4. automatically sends notifications to the Planning System when the currently dispatching plan has become invalidated.
 
-A user will use the KMS to add goals and the initial state of the environment. This can be done by hand using the rqt interface, from a script, or as part of an automated system.
-
-Example scripts can be found in `rosplan_demos/scripts`
+A user will use the KMS to add goals and the initial state of the environment. This can be done by hand using the rqt interface, from a script, or as part of an automated system. (Example scripts can be found in `rosplan_demos/scripts`) After which, the KMS is intended to be updated automatically from sensor data, through ROSPlan components (see below).
 
 The KMS in ROSPlan is implemented in the _rosplan\_knowledge\_base_ package.
 
