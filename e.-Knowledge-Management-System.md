@@ -3,7 +3,7 @@
 The Knowledge Management system (KMS):
 
 1. parses a PDDL 2.1 domain;
-1. collates the model as a PDDL instance and real data;
+1. collates the model as a PDDL problem instance and real data;
 1. provides services to access these data; and
 1. automatically sends notifications to the Planning System when the currently dispatching plan has become invalidated.
 
