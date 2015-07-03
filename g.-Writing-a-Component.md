@@ -25,6 +25,7 @@ Components are used to:
 ### Writing an action component
 
 An action component:
+
 1. receives a PDDL action from the topic: `kcl_rosplan/action_dispatch` (see [action dispatch](f.-Planning-System#action-dispatch));
 1. only responds to certain PDDL actions;
 1. publishes feedback "action enabled" on the topic: `kcl_rosplan/action_feedback` (see [action feedback](f.-Planning-System#action-feedback));
