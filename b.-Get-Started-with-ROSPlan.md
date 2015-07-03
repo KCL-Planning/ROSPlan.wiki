@@ -30,6 +30,11 @@ Now, you can launch Turtlebot and script:
 ```sh 
 roslaunch rosplan_demos turtlebot.launch 
 rqt --standalone rosplan_rqt
+```
+
+Before running .bash file, observe the location of the robot in the Gazebo environment, and manually localise the robot in Rviz. For detailed information on localisation and navigation of the turtlebot, look at the [ROS navigation tutorials](http://wiki.ros.org/navigation). 
+
+```sh
 sh src/rosplan_demos/scripts/turtlebot_explore.bash 
 ```
 
@@ -51,8 +56,6 @@ This error results from file name difference in different Ubuntu versions. In th
  1. generate a roadmap (you can see in rviz);
  2. add exploration goals; and
  3. call the planning system service.
-
-Before running .bash file, observe the location of the robot in the Gazebo environment, and manually localise the robot in Rviz. For detailed information on localisation and navigation of the turtlebot, look at the [ROS navigation tutorials](http://wiki.ros.org/navigation). 
 
 ***
 ### The demo output
