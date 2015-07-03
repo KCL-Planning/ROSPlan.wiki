@@ -6,6 +6,13 @@ This tutorial is written for C++, ROS Hydro/Indigo. The code used as an example 
 
 ##### Table of Contents
 
+- [Component Overview](g.-Writing-a-Component#component-overview)
+- [Writing an action component](g.-Writing-a-Component#writing-an-action-component)
+ - [Create package](g.-Writing-a-Component#create-package)
+ - [Header file](g.-Writing-a-Component#header-file)
+ - [Source file](g.-Writing-a-Component#source-file)
+ - [CMakeLists](g.-Writing-a-Component#cmakelists)
+
 ***
 ### Component Overview
 
@@ -18,17 +25,17 @@ Components are used to:
 ### Writing an action component
 
 An action component:
-* receives a PDDL action from the topic: `kcl_rosplan/action_dispatch` (see [action dispatch](f.-Planning-System#action-dispatch));
-* only responds to certain PDDL actions;
-* publishes feedback "action enabled" on the topic: `kcl_rosplan/action_feedback` (see [action feedback](f.-Planning-System#action-feedback));
-* optionally does something; and finally,
-* publishes feedback "action achieved" or "action failed" on the topic: `kcl_rosplan/action_feedback`.
+1. receives a PDDL action from the topic: `kcl_rosplan/action_dispatch` (see [action dispatch](f.-Planning-System#action-dispatch));
+1. only responds to certain PDDL actions;
+1. publishes feedback "action enabled" on the topic: `kcl_rosplan/action_feedback` (see [action feedback](f.-Planning-System#action-feedback));
+1. optionally does something; and finally,
+1. publishes feedback "action achieved" or "action failed" on the topic: `kcl_rosplan/action_feedback`.
 
 In general writing an action component may vary greatly depending on the action to be executed.
 
 As an example we are writing a component to pass the PDDL action "goto\_waypoint" to the move\_base simple action server. The tutorial will focus on the code that is common to all action components.
 
-The example component is a node that
+The example component is a node that:
 * responds to a "goto\_waypoint" PDDL action from the `kcl_rosplan/action_dispatch` topic, and
 * dispatches a goal to move\_base.
 
@@ -54,11 +61,12 @@ The example component is a node that
 	:parameters (?v - robot ?from ?to - waypoint)
 	:duration ( = ?duration 60)
 	:condition (and
-		(at start (robot_at ?v ?from))
+		(at start (robot_at ?v ?from)))
 	:effect (and
 		(at end (visited ?to))
 		(at end (robot_at ?v ?to))
 		(at start (not (robot_at ?v ?from))))
+)
 )
 ```
 
@@ -137,6 +145,8 @@ namespace KCL_rosplan {
 
 The code is described in detail below.
 
+
+The top of the file includes:
 ```C++
 ...
 #include <ros/ros.h>
@@ -153,9 +163,6 @@ The code is described in detail below.
 #include "rosplan_knowledge_msgs/KnowledgeItem.h"
 #include "rosplan_knowledge_msgs/KnowledgeUpdateService.h"
 ```
-
-The top of the file includes:
-
 1. **standard ROS library files;**
 2. the move\_base action message and pose message;
 3. **PDDL action dispatch and feedback messages;**
@@ -164,6 +171,7 @@ The top of the file includes:
 
 The items in bold are those that are necessary for **any** action component. The others are needed for the move\_base action component.
 
+The declared class contains:
 ```C++
 		mongodb_store::MessageStoreProxy message_store;
 		actionlib::SimpleActionClient<move_base_msgs::MoveBaseAction> action_client;
@@ -171,9 +179,6 @@ The items in bold are those that are necessary for **any** action component. The
 		ros::ServiceClient update_knowledge_client;
 		ros::ServiceClient clear_costmaps_client;
 ```
-
-The declared class contains:
-
 1. a message store object for accessing MongoDB;
 2. the move\_base action client object;
 3. **a publisher for PDDL action feedback;**
@@ -182,6 +187,7 @@ The declared class contains:
 
 The item in bold is necessary for **any** action component. The others are needed for the move\_base action component.
 
+It also contains:
 ```C++
 		/* constructor */
 		RPMoveBase(ros::NodeHandle &nh, std::string &actionserver);
@@ -189,7 +195,6 @@ The item in bold is necessary for **any** action component. The others are neede
 		/* listen to and process action_dispatch topic */
 		void dispatchCallback(const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg);
 ```
-
 The class constructor and dispatch callback method. The dispatch callback method will be called when **any** PDDL action is disptached.
 
 In our example it will handle executing "goto\_waypoint" actions.
@@ -203,7 +208,7 @@ mkdir src/
 and create a new source file: "src/RPMoveBase.cpp"
 
 _RPMoveBase.cpp_:
-```
+```C++
 #include "rosplan_interface_movebase/RPMoveBase.h"
 
 /* The implementation of RPMoveBase.h */
@@ -390,7 +395,7 @@ The constructor sets up the client to the Knowledge Management System Service (K
 
 Then, the action feedback publisher is set up, on the topic `/kcl_rosplan/action_feedback`.
 
-The dispatch Callback:
+The dispatch callback:
 ```
 		...
 		// ignore non-goto-waypoint actions
@@ -437,7 +442,7 @@ The waypoint coordinates are fetched from the MongoDB store, and the move\_base 
 			fb.status = "action enabled";
 			action_feedback_pub.publish(fb);
 ```
-The "action enabled" status is sent as feedback to the planning system. This lets the Planning System know that the PDDL action is being executed.
+The "action enabled" status is sent as feedback to the Planning System. This lets the Planning System know that the PDDL action is being executed.
 
 For more detail on action feedback, see [action feedback](f.-Planning-System#action-feedback).
 
