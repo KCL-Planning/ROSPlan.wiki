@@ -370,7 +370,7 @@ namespace KCL_rosplan {
 ```
 
 The code is explained in detail below. First, the main method:
-```
+```C++
 		...		
 		// create PDDL action subscriber
 		KCL_rosplan::RPMoveBase rpmb(nh, actionserver);
@@ -383,7 +383,7 @@ The code is explained in detail below. First, the main method:
 The main method sets up a new ROS node and subscribes to the topic: `/kcl_rosplan/action_dispatch`. This topic is used to dispatch PDDL actions.
 
 The constructor:
-```
+```C++
 		...
 		// knowledge interface
 		update_knowledge_client = nh.serviceClient<rosplan_knowledge_msgs::KnowledgeUpdateService>("/kcl_rosplan/update_knowledge_base");
@@ -396,7 +396,7 @@ The constructor sets up the client to the Knowledge Management System Service (K
 Then, the action feedback publisher is set up, on the topic `/kcl_rosplan/action_feedback`.
 
 The dispatch callback:
-```
+```C++
 		...
 		// ignore non-goto-waypoint actions
 		if(0!=msg->name.compare("goto_waypoint")) return;
@@ -405,7 +405,7 @@ The dispatch callback:
 ```
 All PDDL actions are dispatched on this topic. This action component is only interested in "goto\_waypoint" actions. This code ensures other actions are ignored.
 
-```
+```C++
 		// get waypoint ID from action dispatch
 		std::string wpID;
 		bool found = false;
@@ -424,7 +424,7 @@ The parameters of the action are read from the dispatch message. For more detail
 
 In our example the operator has the parameters `:parameters (?v - robot ?from ?to - waypoint)`. The waypoint "?to" is read from the message.
 
-```
+```C++
 		// get pose from message store
 		std::vector< boost::shared_ptr<geometry_msgs::PoseStamped> > results;
 		if(message_store.queryNamed<geometry_msgs::PoseStamped>(wpID, results)) {
@@ -435,7 +435,7 @@ The waypoint coordinates are fetched from the MongoDB store, and the move\_base 
 [mongodb\_store](http://wiki.ros.org/mongodb_store)
 [move_base](http://wiki.ros.org/move_base)
 
-```
+```C++
 			// publish feedback (enabled)
 			rosplan_dispatch_msgs::ActionFeedback fb;
 			fb.action_id = msg->action_id;
@@ -446,7 +446,7 @@ The "action enabled" status is sent as feedback to the Planning System. This let
 
 For more detail on action feedback, see [action feedback](f.-Planning-System#action-feedback).
 
-```
+```C++
 				if(state == actionlib::SimpleClientGoalState::SUCCEEDED) {
 					...
 					// publish feedback (achieved)
@@ -466,7 +466,7 @@ For more detail on action feedback, see [action feedback](f.-Planning-System#act
 ```
 Once the action completes feedback is sent to the Planning System. Either "action achieved" or "action failed".
 
-```
+```C++
 				...
 				action_client.cancelAllGoals();
 
