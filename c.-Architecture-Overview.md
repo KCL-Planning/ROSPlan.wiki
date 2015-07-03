@@ -34,6 +34,7 @@ More detail on the KMS can be read on the page: [e. Knowledge Management System]
 ### Planning System
 
 The Planning System:
+
 1. automatically constructs PDDL problem instances;
 2. passes the problem instances to the planner;
 3. post-processes the planner output;
@@ -41,9 +42,10 @@ The Planning System:
 5. handles plan validity and replanning attempts.
 
 The system will replan for various reasons, usually:
-a. an action has returned failure or timeout;
-b. the Knowledge Management System has sent a notification that the plan is no longer valid; or
-c. the preconditions of an impending action were not satisfied.
+
+- an action has returned failure or timeout;
+- the Knowledge Management System has sent a notification that the plan is no longer valid; or
+- the preconditions of an impending action were not satisfied.
 
 When replanning, the Planning System first reformulates the problem -- automatically generating a new problem instance for the current state.
 
@@ -55,6 +57,7 @@ More detail on the Planning System can be read on the page: [f. Planning System]
 ### ROSPlan Components
 
 ROSPlan is intended to work with any robot platform. It connects to the platform through components. Components are used to:
+
 1. connect PDDL actions dispatched by the Planning System to ROS action servers and other types of low level control; and
 2. process sensor input and add or remove knowledge from the Knowledge Management System.
 
