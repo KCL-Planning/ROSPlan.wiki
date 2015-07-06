@@ -36,7 +36,7 @@ The ROSPlan Dispatcher plugin:
 3. displays information about the current PDDL model; and 
 4. provides tools to modify the PDDL model.
 
-##### Planning controls view
+##### Planning controls
 
 ![screen_controls.png](https://ucarecdn.com/a88b3563-a43f-4dd2-b41f-40ab45811a92/)
 
