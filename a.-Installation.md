@@ -3,10 +3,10 @@
 Get the prerequisites:
 
 _(for Indigo)_
-`sudo apt-get install flex ros-indigo-mongodb-store ros-indigo-tf2-bullet`
+`sudo apt-get install flex ros-indigo-mongodb-store ros-indigo-tf2-bullet freeglut3-dev`
 
 _(for Hydro)_
-`sudo apt-get install flex ros-hydro-mongodb-store ros-hydro-tf2-bullet`
+`sudo apt-get install flex ros-hydro-mongodb-store ros-hydro-tf2-bullet freeglut3-dev`
 
 Select a catkin workspace or create a new one:
 
