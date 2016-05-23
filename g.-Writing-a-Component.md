@@ -31,12 +31,14 @@ An action component:
 1. receives a PDDL action from the topic: `kcl_rosplan/action_dispatch` (see [action dispatch](f.-Planning-System#action-dispatch));
 1. only responds to certain PDDL actions;
 1. publishes feedback "action enabled" on the topic: `kcl_rosplan/action_feedback` (see [action feedback](f.-Planning-System#action-feedback));
-1. optionally does something; and finally,
+1. optionally **does something**; and finally,
 1. publishes feedback "action achieved" or "action failed" on the topic: `kcl_rosplan/action_feedback`.
 
-In general writing an action component may vary greatly depending on the action to be executed.
+1, 2, 3, and 5 are all handled by the RPActionInterface.cpp class. (See code [here](https://github.com/KCL-Planning/ROSPlan/blob/master/rosplan_planning_system/include/rosplan_action_interface/RPActionInterface.h))
 
-As an example we are writing a component to pass the PDDL action "goto\_waypoint" to the move\_base simple action server. The tutorial will focus on the code that is common to all action components.
+The following text will describe how to extend this class to implement 4.
+
+As an example we are writing a component to pass the PDDL action "goto\_waypoint" to the move\_base simple action server. This code is taken from [here](https://github.com/KCL-Planning/ROSPlan/tree/master/rosplan_interface_movebase).
 
 The example component is a node that:
 * responds to a "goto\_waypoint" PDDL action from the `kcl_rosplan/action_dispatch` topic, and
@@ -83,6 +85,7 @@ When adding dependencies in package.xml and CMakeLists, add the following depend
 diagnostic\_msgs<br/>
 rosplan\_dispatch\_msgs<br/>
 rosplan\_knowledge\_msgs
+rosplan\_planning\_system
 
 These packages contain the PDDL action dispatch and feedback messages, and the Knowledge Management System services.
 
@@ -97,23 +100,22 @@ and create a new header file: "include/rosplan\_interface\_movebase/RPMoveBase.h
 
 _RPMoveBase.h_:
 ```C++
-#ifndef KCL_movebase
-#define KCL_movebase
-
 #include <ros/ros.h>
 #include <vector>
 #include <iostream>
 #include <fstream>
 #include <boost/foreach.hpp>
-#include <actionlib/client/simple_action_client.h>
-#include "rosplan_dispatch_msgs/ActionDispatch.h"
-#include "rosplan_dispatch_msgs/ActionFeedback.h"
+
+#include "rosplan_action_interface/RPActionInterface.h"
+
+#include "actionlib/client/simple_action_client.h"
 #include "move_base_msgs/MoveBaseAction.h"
 #include "mongodb_store/message_store.h"
 #include "geometry_msgs/PoseStamped.h"
-#include "rosplan_knowledge_msgs/KnowledgeItem.h"
-#include "rosplan_knowledge_msgs/KnowledgeUpdateService.h"
 #include "std_srvs/Empty.h"
+
+#ifndef KCL_movebase
+#define KCL_movebase
 
 /**
  * This file defines the RPMoveBase class.
@@ -123,15 +125,13 @@ _RPMoveBase.h_:
  */
 namespace KCL_rosplan {
 
-	class RPMoveBase
+	class RPMoveBase: public RPActionInterface
 	{
 
 	private:
 
 		mongodb_store::MessageStoreProxy message_store;
 		actionlib::SimpleActionClient<move_base_msgs::MoveBaseAction> action_client;
-		ros::Publisher action_feedback_pub;
-		ros::ServiceClient update_knowledge_client;
 		ros::ServiceClient clear_costmaps_client;
 
 	public:
@@ -140,7 +140,7 @@ namespace KCL_rosplan {
 		RPMoveBase(ros::NodeHandle &nh, std::string &actionserver);
 
 		/* listen to and process action_dispatch topic */
-		void dispatchCallback(const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg);
+		bool concreteCallback(const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg);
 	};
 }
 #endif
@@ -151,44 +151,29 @@ The code is described in detail below.
 
 The top of the file includes:
 ```C++
-...
 #include <ros/ros.h>
-#include <actionlib/client/simple_action_client.h>
 ...
-#include "move_base_msgs/MoveBaseAction.h"
-#include "geometry_msgs/PoseStamped.h"
-...
-#include "rosplan_dispatch_msgs/ActionDispatch.h"
-#include "rosplan_dispatch_msgs/ActionFeedback.h"
-...
-#include "mongodb_store/message_store.h"
-...
-#include "rosplan_knowledge_msgs/KnowledgeItem.h"
-#include "rosplan_knowledge_msgs/KnowledgeUpdateService.h"
-```
-1. **standard ROS library files;**
-2. the move\_base action message and pose message;
-3. **PDDL action dispatch and feedback messages;**
-4. libraries for querying mongoDB; and
-5. Knowledge Management System messages.
+#include "rosplan_action_interface/RPActionInterface.h"
 
-The items in bold are those that are necessary for **any** action component. The others are needed for the move\_base action component.
+#include "actionlib/client/simple_action_client.h"
+#include "move_base_msgs/MoveBaseAction.h"
+#include "mongodb_store/message_store.h"
+#include "geometry_msgs/PoseStamped.h"
+#include "std_srvs/Empty.h"
+```
+1. the RPActionInterface class header file, which this class will extend;
+2. the move\_base action message and pose message; and
+3. libraries for querying mongoDB;
 
 The declared class contains:
 ```C++
 		mongodb_store::MessageStoreProxy message_store;
 		actionlib::SimpleActionClient<move_base_msgs::MoveBaseAction> action_client;
-		ros::Publisher action_feedback_pub;
-		ros::ServiceClient update_knowledge_client;
 		ros::ServiceClient clear_costmaps_client;
 ```
 1. a message store object for accessing MongoDB;
 2. the move\_base action client object;
-3. **a publisher for PDDL action feedback;**
-4. a Knowledge Management System service client;
-5. a service client to clear costmaps (see [map\_server](http://wiki.ros.org/map_server)).
-
-The item in bold is necessary for **any** action component. The others are needed for the move\_base action component.
+3. a service client to clear costmaps (see [map\_server](http://wiki.ros.org/map_server)).
 
 It also contains:
 ```C++
@@ -196,9 +181,9 @@ It also contains:
 		RPMoveBase(ros::NodeHandle &nh, std::string &actionserver);
 
 		/* listen to and process action_dispatch topic */
-		void dispatchCallback(const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg);
+		bool concreteCallback(const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg);
 ```
-The class constructor and dispatch callback method. The dispatch callback method will be called when **any** PDDL action is disptached.
+The class constructor and concrete dispatch callback method. The callback method will be called from the super class when the PDDL action has been dispatched. It should implement the action.
 
 In our example it will handle executing "goto\_waypoint" actions.
 
@@ -220,28 +205,13 @@ namespace KCL_rosplan {
 	/* constructor */
 	RPMoveBase::RPMoveBase(ros::NodeHandle &nh, std::string &actionserver)
 	 : message_store(nh), action_client(actionserver, true) {
-		
-		// knowledge interface
-		update_knowledge_client = nh.serviceClient<rosplan_knowledge_msgs::KnowledgeUpdateService>("/kcl_rosplan/update_knowledge_base");
 
 		// costmap client
 		clear_costmaps_client = nh.serviceClient<std_srvs::Empty>("/move_base/clear_costmaps");
-
-		// create the action client
-		ROS_INFO("KCL: (MoveBase) waiting for action server to start on %s", actionserver.c_str());
-		action_client.waitForServer();
-		
-		// create the action feedback publisher
-		action_feedback_pub = nh.advertise<rosplan_dispatch_msgs::ActionFeedback>("/kcl_rosplan/action_feedback", 10, true);
 	}
 
 	/* action dispatch callback */
-	void RPMoveBase::dispatchCallback(const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg) {
-
-		// ignore non-goto-waypoint actions
-		if(0!=msg->name.compare("goto_waypoint")) return;
-
-		ROS_INFO("KCL: (MoveBase) action recieved");
+	bool RPMoveBase::concreteCallback(const rosplan_dispatch_msgs::ActionDispatch::ConstPtr& msg) {
 
 		// get waypoint ID from action dispatch
 		std::string wpID;
@@ -253,69 +223,39 @@ namespace KCL_rosplan {
 			}
 		}
 		if(!found) {
-			ROS_INFO("KCL: (MoveBase) aborting action dispatch; malformed parameters");
-			return;
+			ROS_INFO("KCL: (%s) aborting action dispatch; PDDL action missing required parameter ?to", params.name.c_str());
+			return false;
 		}
 		
 		// get pose from message store
 		std::vector< boost::shared_ptr<geometry_msgs::PoseStamped> > results;
 		if(message_store.queryNamed<geometry_msgs::PoseStamped>(wpID, results)) {
 			if(results.size()<1) {
-				ROS_INFO("KCL: (MoveBase) aborting action dispatch; no matching wpID %s", wpID.c_str());
-				return;
+				ROS_INFO("KCL: (%s) aborting action dispatch; no matching wpID %s", params.name.c_str(), wpID.c_str());
+				return false;
 			}
 			if(results.size()>1)
-				ROS_INFO("KCL: (MoveBase) multiple waypoints share the same wpID");
+				ROS_INFO("KCL: (%s) multiple waypoints share the same wpID", params.name.c_str());
+
+			ROS_INFO("KCL: (%s) waiting for move_base action server to start", params.name.c_str());
+			action_client.waitForServer();
 
 			// dispatch MoveBase action
 			move_base_msgs::MoveBaseGoal goal;
 			geometry_msgs::PoseStamped &pose = *results[0];
 			goal.target_pose = pose;
-			goal.target_pose.pose.orientation.w = 1;
 			action_client.sendGoal(goal);
 
-			// publish feedback (enabled)
-			rosplan_dispatch_msgs::ActionFeedback fb;
-			fb.action_id = msg->action_id;
-			fb.status = "action enabled";
-			action_feedback_pub.publish(fb);
-
-			bool finished_before_timeout = action_client.waitForResult(ros::Duration(5*msg->duration));
+			bool finished_before_timeout = action_client.waitForResult();
 			if (finished_before_timeout) {
 
 				actionlib::SimpleClientGoalState state = action_client.getState();
-				ROS_INFO("KCL: (MoveBase) action finished: %s", state.toString().c_str());
+				ROS_INFO("KCL: (%s) action finished: %s", params.name.c_str(), state.toString().c_str());
 
 				if(state == actionlib::SimpleClientGoalState::SUCCEEDED) {
 
-					// remove old robot_at
-					rosplan_knowledge_msgs::KnowledgeUpdateService updatePredSrv;
-					updatePredSrv.request.knowledge.knowledge_type = rosplan_knowledge_msgs::KnowledgeItem::FACT;
-					updatePredSrv.request.update_type = rosplan_knowledge_msgs::KnowledgeUpdateService::Request::REMOVE_KNOWLEDGE;
-					updatePredSrv.request.knowledge.attribute_name = "robot_at";
-					diagnostic_msgs::KeyValue pair;
-					pair.key = "v";
-					pair.value = "kenny";
-					updatePredSrv.request.knowledge.values.push_back(pair);
-					update_knowledge_client.call(updatePredSrv);
-
-					// predicate robot_at
-					updatePredSrv.request.update_type = rosplan_knowledge_msgs::KnowledgeUpdateService::Request::ADD_KNOWLEDGE;
-					updatePredSrv.request.knowledge.attribute_name = "robot_at";
-					diagnostic_msgs::KeyValue pairWP;
-					pairWP.key = "wp";
-					pairWP.value = wpID;
-					updatePredSrv.request.knowledge.values.push_back(pairWP);
-					update_knowledge_client.call(updatePredSrv);
-
-					ros::Rate big_rate(0.5);
-					big_rate.sleep();
-
 					// publish feedback (achieved)
-					rosplan_dispatch_msgs::ActionFeedback fb;
-					fb.action_id = msg->action_id;
-					fb.status = "action achieved";
-					action_feedback_pub.publish(fb);
+					return true;
 
 				} else {
 
@@ -324,27 +264,19 @@ namespace KCL_rosplan {
 					clear_costmaps_client.call(emptySrv);
 
 					// publish feedback (failed)
-					rosplan_dispatch_msgs::ActionFeedback fb;
-					fb.action_id = msg->action_id;
-					fb.status = "action failed";
-					action_feedback_pub.publish(fb);
+					return false;
 				}
-
 			} else {
-
+				// timed out (failed)
 				action_client.cancelAllGoals();
-
-				// publish feedback (failed)
-				 rosplan_dispatch_msgs::ActionFeedback fb;
-				fb.action_id = msg->action_id;
-				fb.status = "action failed";
-				action_feedback_pub.publish(fb);
-
-				ROS_INFO("KCL: (MoveBase) action timed out");
-
+				ROS_INFO("KCL: (%s) action timed out", params.name.c_str());
+				return false;
 			}
-
-		} else ROS_INFO("KCL: (MoveBase) aborting action dispatch; query to sceneDB failed");
+		} else {
+			// no KMS connection (failed)
+			ROS_INFO("KCL: (%s) aborting action dispatch; query to sceneDB failed", params.name.c_str());
+			return false;
+		}
 	}
 } // close namespace
 
@@ -355,19 +287,18 @@ namespace KCL_rosplan {
 	int main(int argc, char **argv) {
 
 		ros::init(argc, argv, "rosplan_interface_movebase");
-		ros::NodeHandle nh;
+		ros::NodeHandle nh("~");
 
 		std::string actionserver;
 		nh.param("action_server", actionserver, std::string("/move_base"));
 
 		// create PDDL action subscriber
 		KCL_rosplan::RPMoveBase rpmb(nh, actionserver);
-	
-		// listen for action dispatch
-		ros::Subscriber ds = nh.subscribe("/kcl_rosplan/action_dispatch", 1000, &KCL_rosplan::RPMoveBase::dispatchCallback, &rpmb);
-		ROS_INFO("KCL: (MoveBase) Ready to receive");
 
-		ros::spin();
+		// listen for action dispatch
+		ros::Subscriber ds = nh.subscribe("/kcl_rosplan/action_dispatch", 1000, &KCL_rosplan::RPActionInterface::dispatchCallback, dynamic_cast<KCL_rosplan::RPActionInterface*>(&rpmb));
+		rpmb.runActionInterface();
+
 		return 0;
 	}
 ```
@@ -377,37 +308,27 @@ The code is explained in detail below. First, the main method:
 		...		
 		// create PDDL action subscriber
 		KCL_rosplan::RPMoveBase rpmb(nh, actionserver);
-	
-		// listen for action dispatch
-		ros::Subscriber ds = nh.subscribe("/kcl_rosplan/action_dispatch", 1000, &KCL_rosplan::RPMoveBase::dispatchCallback, &rpmb);
 
+		// listen for action dispatch
+		ros::Subscriber ds = nh.subscribe("/kcl_rosplan/action_dispatch", 1000, &KCL_rosplan::RPActionInterface::dispatchCallback, dynamic_cast<KCL_rosplan::RPActionInterface*>(&rpmb));
+		rpmb.runActionInterface();
 		...
 ```
 The main method sets up a new ROS node and subscribes to the topic: `/kcl_rosplan/action_dispatch`. This topic is used to dispatch PDDL actions.
 
 The constructor:
 ```C++
-		...
-		// knowledge interface
-		update_knowledge_client = nh.serviceClient<rosplan_knowledge_msgs::KnowledgeUpdateService>("/kcl_rosplan/update_knowledge_base");
-		...
-		// create the action feedback publisher
-		action_feedback_pub = nh.advertise<rosplan_dispatch_msgs::ActionFeedback>("/kcl_rosplan/action_feedback", 10, true);
-```
-The constructor sets up the client to the Knowledge Management System Service (KMS). This service client will be used to update the PDDL model in the KMS.
+	/* constructor */
+	RPMoveBase::RPMoveBase(ros::NodeHandle &nh, std::string &actionserver)
+	 : message_store(nh), action_client(actionserver, true) {
 
-Then, the action feedback publisher is set up, on the topic `/kcl_rosplan/action_feedback`.
+		// costmap client
+		clear_costmaps_client = nh.serviceClient<std_srvs::Empty>("/move_base/clear_costmaps");
+	}
+```
+Sets up the action client for move\_base and the client to the clear costmaps service.
 
 The dispatch callback:
-```C++
-		...
-		// ignore non-goto-waypoint actions
-		if(0!=msg->name.compare("goto_waypoint")) return;
-
-		ROS_INFO("KCL: (MoveBase) action recieved");
-```
-All PDDL actions are dispatched on this topic. This action component is only interested in "goto\_waypoint" actions. This code ensures other actions are ignored.
-
 ```C++
 		// get waypoint ID from action dispatch
 		std::string wpID;
@@ -419,8 +340,8 @@ All PDDL actions are dispatched on this topic. This action component is only int
 			}
 		}
 		if(!found) {
-			ROS_INFO("KCL: (MoveBase) aborting action dispatch; malformed parameters");
-			return;
+			ROS_INFO("KCL: (%s) aborting action dispatch; PDDL action missing required parameter ?to", params.name.c_str());
+			return false;
 		}
 ```
 The parameters of the action are read from the dispatch message. For more details on the dispatch message see [action dispatch](f.-Planning-System#action-dispatch).
@@ -431,58 +352,38 @@ In our example the operator has the parameters `:parameters (?v - robot ?from ?t
 		// get pose from message store
 		std::vector< boost::shared_ptr<geometry_msgs::PoseStamped> > results;
 		if(message_store.queryNamed<geometry_msgs::PoseStamped>(wpID, results)) {
-			// dispatch MoveBase action
 			...
 ```
-The waypoint coordinates are fetched from the MongoDB store, and the move\_base action is enabled. For more details on these parts please refer to:<br/>
+The waypoint coordinates are fetched from the MongoDB store. For more details please refer to:<br/>
 [mongodb\_store](http://wiki.ros.org/mongodb_store)
-[move_base](http://wiki.ros.org/move_base)
 
 ```C++
-			// publish feedback (enabled)
-			rosplan_dispatch_msgs::ActionFeedback fb;
-			fb.action_id = msg->action_id;
-			fb.status = "action enabled";
-			action_feedback_pub.publish(fb);
+			// dispatch MoveBase action
+			move_base_msgs::MoveBaseGoal goal;
+			geometry_msgs::PoseStamped &pose = *results[0];
+			goal.target_pose = pose;
+			action_client.sendGoal(goal);
 ```
-The "action enabled" status is sent as feedback to the Planning System. This lets the Planning System know that the PDDL action is being executed.
-
-For more detail on action feedback, see [action feedback](f.-Planning-System#action-feedback).
+The move\_base action is enabled. Refer to [move_base]:<br/>
+(http://wiki.ros.org/move_base).
 
 ```C++
 				if(state == actionlib::SimpleClientGoalState::SUCCEEDED) {
-					...
+
 					// publish feedback (achieved)
-					rosplan_dispatch_msgs::ActionFeedback fb;
-					fb.action_id = msg->action_id;
-					fb.status = "action achieved";
-					action_feedback_pub.publish(fb);
+					return true;
 
 				} else {
-					...
+
+					// clear costmaps
+					std_srvs::Empty emptySrv;
+					clear_costmaps_client.call(emptySrv);
+
 					// publish feedback (failed)
-					rosplan_dispatch_msgs::ActionFeedback fb;
-					fb.action_id = msg->action_id;
-					fb.status = "action failed";
-					action_feedback_pub.publish(fb);
+					return false;
 				}
 ```
-Once the action completes feedback is sent to the Planning System. Either "action achieved" or "action failed".
-
-```C++
-				...
-				action_client.cancelAllGoals();
-
-				// publish feedback (failed)
-				 rosplan_dispatch_msgs::ActionFeedback fb;
-				fb.action_id = msg->action_id;
-				fb.status = "action failed";
-				action_feedback_pub.publish(fb);
-
-				ROS_INFO("KCL: (MoveBase) action timed out");
-				...
-```
-If the move\_base action is timed-out, our component will simply report action failure.
+Once the action completes, the method returns true, or false. In the super class feedback will be sent to the Planning System. Either "action achieved" or "action failed".
 
 #### CMakeLists
 
@@ -490,13 +391,14 @@ To compile the example component, edit the package CMakeLists.txt.
 
 Include the following REQUIRED COMPONENTS in find\_package and as CATKIN\_DEPENDS in catkin\_package:
 ```
-diagnostic_msgs
-geometry_msgs
-move_base_msgs
-rosplan_dispatch_msgs
-rosplan_knowledge_msgs
-actionlib
-mongodb_store
+  diagnostic_msgs
+  geometry_msgs
+  move_base_msgs
+  rosplan_dispatch_msgs
+  rosplan_knowledge_msgs
+  rosplan_planning_system
+  actionlib
+  mongodb_store
 ```
 
 Add `include` in the include\_directories.
