@@ -34,10 +34,10 @@ An action component:
 1. optionally **does something**; and finally,
 1. publishes feedback "action achieved" or "action failed" on the topic: `kcl_rosplan/action_feedback`.
 
-1, 2, 3, and 5 are all handled by the RPActionInterface.cpp class.
-It is recommended to refer to the [RPActionInterface](https://github.com/KCL-Planning/ROSPlan/blob/master/rosplan_planning_system/include/rosplan_action_interface/RPActionInterface.h) source code.
+(1), (2), (3), and (5) are all handled by the RPActionInterface.cpp class. Almost all action components can be implemented by extending this class. You can refer to the source code for this class here:<br/>
+[RPActionInterface](https://github.com/KCL-Planning/ROSPlan/blob/master/rosplan_planning_system/include/rosplan_action_interface/RPActionInterface.h)
 
-The following text will describe how to extend this class to implement 4.
+The following text will describe how to extend this class to implement (4).
 
 As an example we are writing a component to pass the PDDL action "goto\_waypoint" to the move\_base simple action server. This code is taken from [here](https://github.com/KCL-Planning/ROSPlan/tree/master/rosplan_interface_movebase).
 
