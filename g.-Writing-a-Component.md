@@ -34,7 +34,8 @@ An action component:
 1. optionally **does something**; and finally,
 1. publishes feedback "action achieved" or "action failed" on the topic: `kcl_rosplan/action_feedback`.
 
-1, 2, 3, and 5 are all handled by the RPActionInterface.cpp class. (See code [here](https://github.com/KCL-Planning/ROSPlan/blob/master/rosplan_planning_system/include/rosplan_action_interface/RPActionInterface.h))
+1, 2, 3, and 5 are all handled by the RPActionInterface.cpp class.
+It is recommended to refer to the [RPActionInterface](https://github.com/KCL-Planning/ROSPlan/blob/master/rosplan_planning_system/include/rosplan_action_interface/RPActionInterface.h) source code.
 
 The following text will describe how to extend this class to implement 4.
 
