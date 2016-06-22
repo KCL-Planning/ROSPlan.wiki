@@ -29,7 +29,8 @@ By default Ubuntu has a MongoDB service running in the background from the boot.
 Now, you can launch Turtlebot and script: 
 ```sh 
 roslaunch rosplan_demos turtlebot.launch 
-rqt --standalone rosplan_rqt
+rqt --standalone rosplan_rqt.dispatcher.ROSPlanDispatcher
+
 ```
 
 Before running .bash file, observe the location of the robot in the Gazebo environment, and manually localise the robot in Rviz. For detailed information on localisation and navigation of the turtlebot, look at the [ROS navigation tutorials](http://wiki.ros.org/navigation). 
