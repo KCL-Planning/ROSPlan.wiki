@@ -140,6 +140,6 @@ Message description:
 
 Status:
 
-"action\_enabled" informs ROSPlan that the action has been recieved by a controller and is underway. <br/>
-"action\_achieved" informs ROSPlan that the controller is finished and the action was successful. <br/>
-"action\_failed" informs ROSPlan that the controller is finished and the action failed. <br/>
+"action enabled" informs ROSPlan that the action has been recieved by a controller and is underway. <br/>
+"action achieved" informs ROSPlan that the controller is finished and the action was successful. <br/>
+"action failed" informs ROSPlan that the controller is finished and the action failed. <br/>
